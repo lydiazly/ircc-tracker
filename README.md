@@ -13,7 +13,7 @@
 
 ## 安装
 
-需要 Python 3.11 或更新版本。请先通过操作系统、Python 官方安装包或你常用的包管理器安装合适的 Python 版本。
+推荐使用 [uv](https://docs.astral.sh/uv/) 管理虚拟环境和依赖。需要 Python 3.11 或更新版本；uv 可以按需自动下载并管理合适的 Python 版本。
 
 克隆并进入项目目录：
 
@@ -22,24 +22,19 @@ git clone https://github.com/ericwangbtc/ircc-tracker.git
 cd ircc-tracker
 ```
 
-在 macOS 或 Linux 上安装：
+安装依赖并创建虚拟环境：
 
 ```bash
-python3 --version
-python3 -m venv .venv
-
-source .venv/bin/activate
-python -m pip install --upgrade pip setuptools
-python -m pip install .
+uv sync
 ```
 
-在 Windows PowerShell 上安装：
+该命令会在项目目录下创建 `.venv` 并安装项目及其依赖。之后无需手动激活虚拟环境，用 `uv run` 运行即可。
 
-```powershell
-py -3.11 --version
-py -3.11 -m venv .venv
+如果不想使用 uv，仍可用标准的 venv + pip 安装：
 
-.venv\Scripts\Activate.ps1
+```bash
+python3 -m venv .venv
+source .venv/bin/activate            # Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip setuptools
 python -m pip install .
 ```
@@ -48,19 +43,16 @@ python -m pip install .
 
 ## 使用
 
-每次打开新的终端后，记得激活安装时创建的虚拟环境。
-
-macOS 或 Linux：
+用 uv 运行，无需手动激活虚拟环境：
 
 ```bash
-source .venv/bin/activate
-ircc-tracker
+uv run ircc-tracker
 ```
 
-Windows PowerShell：
+如果使用的是 pip 安装方式，则每次打开新终端后先激活虚拟环境，再运行 `ircc-tracker`：
 
-```powershell
-.venv\Scripts\Activate.ps1
+```bash
+source .venv/bin/activate            # Windows PowerShell: .venv\Scripts\Activate.ps1
 ircc-tracker
 ```
 
@@ -130,7 +122,7 @@ Your password, ID Token, and Refresh Token remain in the current Python process 
 
 ## Installation
 
-Python 3.11 or later is required. Install a suitable Python version through your operating system, the official Python installer, or your preferred package manager.
+Using [uv](https://docs.astral.sh/uv/) to manage the virtual environment and dependencies is recommended. Python 3.11 or later is required; uv can automatically download and manage a suitable Python version for you.
 
 Clone the repository and enter the project directory:
 
@@ -139,24 +131,19 @@ git clone https://github.com/ericwangbtc/ircc-tracker.git
 cd ircc-tracker
 ```
 
-Install on macOS or Linux:
+Install the dependencies and create the virtual environment:
 
 ```bash
-python3 --version
-python3 -m venv .venv
-
-source .venv/bin/activate
-python -m pip install --upgrade pip setuptools
-python -m pip install .
+uv sync
 ```
 
-Install in Windows PowerShell:
+This creates a `.venv` in the project directory and installs the project and its dependencies. You do not need to activate the virtual environment afterwards — run commands with `uv run`.
 
-```powershell
-py -3.11 --version
-py -3.11 -m venv .venv
+If you prefer not to use uv, you can still install with a standard venv and pip:
 
-.venv\Scripts\Activate.ps1
+```bash
+python3 -m venv .venv
+source .venv/bin/activate            # Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip setuptools
 python -m pip install .
 ```
@@ -165,19 +152,16 @@ If `python3` points to a version older than Python 3.11, replace it with the com
 
 ## Usage
 
-Remember to activate the virtual environment whenever you open a new terminal.
-
-macOS or Linux:
+Run with uv — no need to activate the virtual environment manually:
 
 ```bash
-source .venv/bin/activate
-ircc-tracker
+uv run ircc-tracker
 ```
 
-Windows PowerShell:
+If you installed with pip instead, activate the virtual environment in each new terminal before running `ircc-tracker`:
 
-```powershell
-.venv\Scripts\Activate.ps1
+```bash
+source .venv/bin/activate            # Windows PowerShell: .venv\Scripts\Activate.ps1
 ircc-tracker
 ```
 
